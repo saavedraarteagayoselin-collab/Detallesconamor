@@ -1,16 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Detalles con Amor</title>
-
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
@@ -23,26 +21,22 @@ header {
   background: #e98baa;
   color: white;
   text-align: center;
-  padding: 35px 15px;
+  padding: 30px;
 }
 
-header h1 {
-  font-size: 34px;
-  margin-bottom: 10px;
-}
+header h1 { font-size: 36px; }
 
 nav {
   background: #c95e83;
-  padding: 15px 5px;
+  padding: 15px;
   text-align: center;
 }
 
 nav a {
   color: white;
   text-decoration: none;
+  margin: 10px;
   font-weight: bold;
-  margin: 8px;
-  display: inline-block;
 }
 
 section {
@@ -57,46 +51,34 @@ h2 {
 
 .productos {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-.producto {
+.producto, .carrito {
   background: white;
+  padding: 20px;
   width: 260px;
-  padding: 15px;
-  border-radius: 16px;
-  box-shadow: 0 3px 12px #e8bdcc;
-  transition: 0.3s;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #e8bdcc;
+}
+/* Estilo para las fotos de los productos */
+.producto img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:12px;
 }
 
-.producto:hover {
-  transform: translateY(-5px);
-}
-
-.producto img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  border-radius: 12px;
-  display: block;
-  margin-bottom: 12px;
-}
-
-.producto h3 {
-  margin: 10px;
-}
-
-.producto p {
-  margin: 12px;
-}
+.producto p { margin: 10px; }
 
 button {
   background: #e77da0;
   color: white;
   border: none;
-  padding: 11px 16px;
+  padding: 10px 16px;
   border-radius: 20px;
   cursor: pointer;
   margin: 5px;
@@ -106,46 +88,29 @@ button:hover {
   background: #c95e83;
 }
 
-.carrito {
-  background: white;
-  max-width: 420px;
-  width: 95%;
-  margin: auto;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 3px 10px #e8bdcc;
-}
-
 #lista-carrito {
   list-style: none;
-  margin: 15px 0;
+  margin: 15px;
 }
 
 #lista-carrito li {
-  padding: 10px;
-  border-bottom: 1px solid #f3d4df;
-}
-
-.ubicacion {
-  text-align: center;
+  padding: 8px;
 }
 
 iframe {
-  width: 95%;
+  width: 90%;
   max-width: 600px;
   height: 300px;
-  border: none;
+  border: 0;
   border-radius: 15px;
-  margin-top: 20px;
 }
 
-.mapa-link,
 .redes a {
   display: inline-block;
   background: #e77da0;
   color: white;
   text-decoration: none;
-  padding: 12px 18px;
+  padding: 12px;
   margin: 8px;
   border-radius: 20px;
 }
@@ -154,18 +119,7 @@ footer {
   background: #c95e83;
   color: white;
   text-align: center;
-  padding: 22px;
-}
-
-@media(max-width: 500px) {
-  header h1 {
-    font-size: 27px;
-  }
-
-  .producto {
-    width: 90%;
-    max-width: 320px;
-  }
+  padding: 20px;
 }
 </style>
 </head>
@@ -187,20 +141,16 @@ footer {
 </nav>
 
 <section id="inicio">
-  <h2>¡Bienvenidos! 💗</h2>
-  <p>
-    Tenemos regalos especiales para sorprender
-    a las personas que más quieres.
-  </p>
+  <h2>¡Bienvenidos!</h2>
+  <p>Tenemos regalos especiales para sorprender
+  a las personas que más quieres.</p>
 </section>
 
 <section id="nosotros">
   <h2>¿Quiénes somos?</h2>
-  <p>
-    Somos un emprendimiento dedicado a crear
-    detalles personalizados con creatividad,
-    dedicación y mucho amor.
-  </p>
+  <p>Somos un emprendimiento dedicado a crear
+  detalles personalizados con creatividad,
+  dedicación y mucho amor.</p>
 </section>
 
 <section id="productos">
@@ -209,9 +159,7 @@ footer {
   <div class="productos">
 
     <div class="producto">
-      <img
-        src="https://images.pexels.com/photos/1303081/pexels-photo-1303081.jpeg?auto=compress&cs=tinysrgb&w=600"
-        alt="Caja sorpresa">
+      <img src="caja sorpresa.jpg" alt="Caja sorpresa">
       <h3>🎀 Caja sorpresa</h3>
       <p>Precio: Bs. 80</p>
       <button onclick="agregar('Caja sorpresa',80)">
@@ -220,9 +168,7 @@ footer {
     </div>
 
     <div class="producto">
-      <img
-        src="https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=600"
-        alt="Ramo de flores">
+      <img src="ramo de flores.jpg" alt="Ramo de flores">
       <h3>🌹 Ramo de flores</h3>
       <p>Precio: Bs. 60</p>
       <button onclick="agregar('Ramo de flores',60)">
@@ -231,9 +177,7 @@ footer {
     </div>
 
     <div class="producto">
-      <img
-        src="https://images.pexels.com/photos/65882/chocolate-dark-coffee-confiserie-65882.jpeg?auto=compress&cs=tinysrgb&w=600"
-        alt="Caja de chocolates">
+      <img src="caja de chocolate.jpg" alt="Caja de chocolates">
       <h3>🍫 Caja de chocolates</h3>
       <p>Precio: Bs. 50</p>
       <button onclick="agregar('Caja de chocolates',50)">
@@ -242,9 +186,7 @@ footer {
     </div>
 
     <div class="producto">
-      <img
-        src="https://images.pexels.com/photos/1666065/pexels-photo-1666065.jpeg?auto=compress&cs=tinysrgb&w=600"
-        alt="Regalo personalizado">
+      <img src="personalizados.jpg" alt="Regalo personalizado">
       <h3>💝 Regalo personalizado</h3>
       <p>Precio: Bs. 100</p>
       <button onclick="agregar('Regalo personalizado',100)">
@@ -258,7 +200,7 @@ footer {
 <section id="carrito">
   <h2>🛒 Mi carrito de compras</h2>
 
-  <div class="carrito">
+  <div class="carrito" style="margin:auto">
     <ul id="lista-carrito"></ul>
 
     <h3 id="total">Total: Bs. 0</h3>
@@ -273,28 +215,19 @@ footer {
   </div>
 </section>
 
-<section id="ubicacion" class="ubicacion">
+<section id="ubicacion">
   <h2>📍 Nuestra ubicación</h2>
-
-  <p>
-    Villa Marín, Calle 2, mano derecha,
-    Trinidad, Beni, Bolivia.
-  </p>
-
-  <a class="mapa-link"
-     href="https://www.google.com/maps/search/?api=1&query=Villa+Marin+Calle+2+Trinidad+Beni+Bolivia"
-     target="_blank">
-    Ver ubicación en Google Maps
-  </a>
+  <p>Encuéntranos en nuestra tienda.</p>
+  <p>Ubicación: AGREGA AQUÍ TU DIRECCIÓN</p>
 
   <iframe
-    src="https://www.google.com/maps?q=Villa+Marin+Trinidad+Beni+Bolivia&output=embed"
+    src="https://www.google.com/maps?q=Santa+Cruz+de+la+Sierra+Bolivia&output=embed"
     loading="lazy">
   </iframe>
 </section>
 
 <section id="redes">
-  <h2>🌐 Síguenos en nuestras redes</h2>
+  <h2>🌐 Síguenos en nuestras redes sociales</h2>
 
   <div class="redes">
     <a href="https://www.facebook.com/" target="_blank">
@@ -305,8 +238,12 @@ footer {
       Instagram
     </a>
 
-    <a href="https://www.whatsapp.com/" target="_blank">
+    <a href="https://whatsapp.com/dl/" target="_blank">
       WhatsApp
+    </a>
+    
+    <a href="https://www.tiktok.com/@detalles.con.amor8511" target="_blank">
+      TikTok
     </a>
   </div>
 </section>
@@ -346,14 +283,12 @@ function mostrarCarrito() {
     total += p.precio * p.cantidad;
 
     let li = document.createElement("li");
-
     li.textContent = p.nombre + " x " +
       p.cantidad + " = Bs. " +
       (p.precio * p.cantidad);
 
     let quitar = document.createElement("button");
     quitar.textContent = "Quitar";
-
     quitar.onclick = function() {
       carrito.splice(i, 1);
       mostrarCarrito();
@@ -378,25 +313,19 @@ function comprar() {
     return;
   }
 
-  let mensaje = "Tu pedido:\n";
+  let mensaje = "Hola, quiero realizar este pedido:%0A";
 
   carrito.forEach(p => {
-    mensaje += "- " + p.nombre +
-      " x " + p.cantidad + "\n";
+    mensaje += "- " + p.nombre + " x " +
+      p.cantidad + "%0A";
   });
 
-  let total = carrito.reduce(
-    (s, p) => s + p.precio * p.cantidad, 0
-  );
+  mensaje += "Total: Bs. " +
+    carrito.reduce((s,p) => s + p.precio*p.cantidad,0);
 
-  mensaje += "Total: Bs. " + total;
-
-  alert(mensaje + "\n¡Gracias por tu compra!");
+  alert("¡Tu pedido está preparado! Copia ");
 }
 </script>
 
 </body>
 </html>
-
-
-  
