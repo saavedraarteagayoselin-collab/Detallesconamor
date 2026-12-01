@@ -1,125 +1,286 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Detalles con Amor</title>
+
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   font-family: Arial, sans-serif;
-  background: #fff3f7;
-  color: #633b4c;
+  background: #fff7fa;
+  color: #303d50;
 }
 
+/* ENCABEZADO */
 header {
-  background: #e98baa;
+  background: #24374b;
   color: white;
-  text-align: center;
-  padding: 30px;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-header h1 { font-size: 36px; }
-
-nav {
-  background: #c95e83;
-  padding: 15px;
-  text-align: center;
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffb4ce;
 }
 
-nav a {
+.carrito-btn {
+  background: #f28b36;
   color: white;
-  text-decoration: none;
-  margin: 10px;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 25px;
+  cursor: pointer;
   font-weight: bold;
 }
 
-section {
-  padding: 35px 15px;
+/* PRESENTACIÓN */
+.inicio {
   text-align: center;
+  padding: 45px 15px;
+  background: linear-gradient(135deg,#ffe0eb,#fff5f8);
+}
+
+.inicio h1 {
+  color: #c94f80;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.inicio p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* PRODUCTOS */
+section {
+  padding: 30px 15px;
 }
 
 h2 {
-  color: #d65b88;
-  margin-bottom: 20px;
+  text-align: center;
+  color: #c94f80;
+  margin-bottom: 25px;
 }
 
 .productos {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
   gap: 20px;
+  max-width: 1100px;
+  margin: auto;
 }
 
-.producto, .carrito {
+.producto {
   background: white;
-  padding: 20px;
-  width: 260px;
-  border-radius: 15px;
-  box-shadow: 0 3px 10px #e8bdcc;
-}
-/* Estilo para las fotos de los productos */
-.producto img{
-  width:100%;
-  height:180px;
-  object-fit:cover;
-  border-radius:12px;
-  margin-bottom:12px;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #e9cbd6;
 }
 
-.producto p { margin: 10px; }
+.producto img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
 
-button {
-  background: #e77da0;
+.producto-info {
+  padding: 15px;
+}
+
+.producto h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.precio {
+  color: #ed741d;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.agregar {
+  background: #ed812d;
   color: white;
+  width: 100%;
+  padding: 12px;
   border: none;
-  padding: 10px 16px;
-  border-radius: 20px;
+  border-radius: 7px;
   cursor: pointer;
-  margin: 5px;
+  font-weight: bold;
 }
 
-button:hover {
-  background: #c95e83;
+.agregar:hover {
+  background: #d65c12;
 }
 
-#lista-carrito {
-  list-style: none;
-  margin: 15px;
+/* CARRITO */
+.fondo-carrito {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 20;
 }
 
-#lista-carrito li {
-  padding: 8px;
+.fondo-carrito.activo {
+  display: block;
 }
 
-iframe {
-  width: 90%;
+.panel-carrito {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.carrito-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #24374b;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.cerrar {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.item-carrito {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+  font-size: 13px;
+}
+
+.detalle {
+  flex: 1;
+}
+
+.detalle strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.cantidad {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cantidad button,
+.eliminar {
+  border: none;
+  cursor: pointer;
+  padding: 6px 9px;
+  border-radius: 5px;
+}
+
+.cantidad button {
+  background: #edf0f4;
+  color: #24374b;
+}
+
+.eliminar {
+  background: #ffe0e8;
+  color: #c52c56;
+}
+
+.total {
+  margin-top: 25px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.whatsapp {
+  display: block;
+  background: #20ad60;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.whatsapp:hover {
+  background: #138c49;
+}
+
+.vaciar {
+  display: block;
+  margin: 12px auto;
+  padding: 10px 15px;
+  border: none;
+  background: #f5dce5;
+  color: #9c315a;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* INFORMACIÓN */
+.informacion {
+  text-align: center;
+  line-height: 1.8;
+  background: #fff0f5;
+}
+
+.informacion iframe {
+  width: 95%;
   max-width: 600px;
-  height: 300px;
+  height: 280px;
   border: 0;
-  border-radius: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
 }
 
 .redes a {
   display: inline-block;
-  background: #e77da0;
+  background: #c94f80;
   color: white;
   text-decoration: none;
-  padding: 12px;
-  margin: 8px;
+  padding: 12px 18px;
   border-radius: 20px;
+  margin: 5px;
 }
 
 footer {
-  background: #c95e83;
+  background: #24374b;
   color: white;
   text-align: center;
-  padding: 20px;
+  padding: 25px;
+  line-height: 1.8;
 }
 </style>
 </head>
@@ -127,137 +288,171 @@ footer {
 <body>
 
 <header>
-  <h1>💕 Detalles con Amor 💕</h1>
-  <p>Pequeños detalles, grandes emociones</p>
+  <div class="logo">💕 DETALLES CON AMOR</div>
+
+  <button class="carrito-btn" onclick="abrirCarrito()">
+    🛒 Carrito (<span id="contador">0</span>)
+  </button>
 </header>
 
-<nav>
-  <a href="#inicio">Inicio</a>
-  <a href="#nosotros">Nosotros</a>
-  <a href="#productos">Productos</a>
-  <a href="#carrito">🛒 Carrito</a>
-  <a href="#ubicacion">Ubicación</a>
-  <a href="#redes">Redes</a>
-</nav>
-
-<section id="inicio">
-  <h2>¡Bienvenidos!</h2>
-  <p>Tenemos regalos especiales para sorprender
-  a las personas que más quieres.</p>
-</section>
-
-<section id="nosotros">
-  <h2>¿Quiénes somos?</h2>
-  <p>Somos un emprendimiento dedicado a crear
-  detalles personalizados con creatividad,
-  dedicación y mucho amor.</p>
-</section>
+<div class="inicio">
+  <h1>💕 Detalles con Amor 💕</h1>
+  <p>Pequeños detalles, grandes emociones.</p>
+  <p>¡Sorprende a quienes más quieres con un regalo especial!</p>
+</div>
 
 <section id="productos">
-  <h2>🎁 Nuestros productos</h2>
+<h2>🎁 Nuestros productos</h2>
 
-  <div class="productos">
+<div class="productos">
 
-    <div class="producto">
-      <img src="caja sorpresa.jpg" alt="Caja sorpresa">
+  <div class="producto">
+    <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600" alt="Caja de regalo">
+    <div class="producto-info">
       <h3>🎀 Caja sorpresa</h3>
-      <p>Precio: Bs. 80</p>
-      <button onclick="agregar('Caja sorpresa',80)">
+      <p class="precio">12 Bs. 80</p>
+      <button class="agregar" onclick="agregar('Caja sorpresa',80)">
         Agregar al carrito
       </button>
     </div>
-
-    <div class="producto">
-      <img src="ramo de flores.jpg" alt="Ramo de flores">
-      <h3>🌹 Ramo de flores</h3>
-      <p>Precio: Bs. 60</p>
-      <button onclick="agregar('Ramo de flores',60)">
-        Agregar al carrito
-      </button>
-    </div>
-
-    <div class="producto">
-      <img src="caja de chocolate.jpg" alt="Caja de chocolates">
-      <h3>🍫 Caja de chocolates</h3>
-      <p>Precio: Bs. 50</p>
-      <button onclick="agregar('Caja de chocolates',50)">
-        Agregar al carrito
-      </button>
-    </div>
-
-    <div class="producto">
-      <img src="personalizados.jpg" alt="Regalo personalizado">
-      <h3>💝 Regalo personalizado</h3>
-      <p>Precio: Bs. 100</p>
-      <button onclick="agregar('Regalo personalizado',100)">
-        Agregar al carrito
-      </button>
-    </div>
-
   </div>
+
+  <div class="producto">
+    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Ramo de flores">
+    <div class="producto-info">
+      <h3>🌹 Ramo de flores</h3>
+      <p class="precio">60 Bs.</p>
+      <button class="agregar" onclick="agregar('Ramo de flores',60)">
+        Agregar al carrito
+      </button>
+    </div>
+  </div>
+
+  <div class="producto">
+    <img src="https://images.unsplash.com/photo-1548907040-4d42fcfefb1b?w=600" alt="Chocolates">
+    <div class="producto-info">
+      <h3>🍫 Caja de chocolates</h3>
+      <p class="precio">50 Bs.</p>
+      <button class="agregar" onclick="agregar('Caja de chocolates',50)">
+        Agregar al carrito
+      </button>
+    </div>
+  </div>
+
+  <div class="producto">
+    <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600" alt="Regalo personalizado">
+    <div class="producto-info">
+      <h3>💝 Regalo personalizado</h3>
+      <p class="precio">100 Bs.</p>
+      <button class="agregar" onclick="agregar('Regalo personalizado',100)">
+        Agregar al carrito
+      </button>
+    </div>
+  </div>
+
+  <div class="producto">
+    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600" alt="Rosas">
+    <div class="producto-info">
+      <h3>🌷 Ramo de rosas</h3>
+      <p class="precio">90 Bs.</p>
+      <button class="agregar" onclick="agregar('Ramo de rosas',90)">
+        Agregar al carrito
+      </button>
+    </div>
+  </div>
+
+  <div class="producto">
+    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600" alt="Regalo">
+    <div class="producto-info">
+      <h3>🎁 Caja de cumpleaños</h3>
+      <p class="precio">120 Bs.</p>
+      <button class="agregar" onclick="agregar('Caja de cumpleaños',120)">
+        Agregar al carrito
+      </button>
+    </div>
+  </div>
+
+</div>
 </section>
 
-<section id="carrito">
-  <h2>🛒 Mi carrito de compras</h2>
+<!-- CARRITO -->
+<div class="fondo-carrito" id="fondoCarrito"
+     onclick="cerrarFondo(event)">
 
-  <div class="carrito" style="margin:auto">
-    <ul id="lista-carrito"></ul>
+  <div class="panel-carrito">
 
-    <h3 id="total">Total: Bs. 0</h3>
+    <div class="carrito-titulo">
+      <h3>🛒 Tu carrito</h3>
+      <button class="cerrar" onclick="cerrarCarrito()">×</button>
+    </div>
 
-    <button onclick="vaciarCarrito()">
+    <div id="lista-carrito"></div>
+
+    <p class="total" id="total">Total: 0 Bs.</p>
+
+    <button class="vaciar" onclick="vaciarCarrito()">
       Vaciar carrito
     </button>
 
-    <button onclick="comprar()">
-      Realizar pedido
-    </button>
+    <a href="#" class="whatsapp" onclick="comprar(event)">
+      🟢 Pedir por WhatsApp
+    </a>
+
   </div>
+</div>
+
+<!-- NOSOTROS -->
+<section class="informacion">
+  <h2>💗 ¿Quiénes somos?</h2>
+  <p>
+    Somos un emprendimiento dedicado a crear detalles
+    personalizados para toda ocasión.
+  </p>
+  <p>
+    Trabajamos con creatividad, dedicación y mucho amor
+    para hacer felices a nuestros clientes.
+  </p>
 </section>
 
-<section id="ubicacion">
+<!-- UBICACIÓN -->
+<section class="informacion">
   <h2>📍 Nuestra ubicación</h2>
-  <p>Encuéntranos en nuestra tienda.</p>
-  <p>Ubicación: AGREGA AQUÍ TU DIRECCIÓN</p>
+  <p>Trinidad - Villa Marín, calle 2, mano derecha.</p>
 
   <iframe
-    src="https://www.google.com/maps?q=Santa+Cruz+de+la+Sierra+Bolivia&output=embed"
+    src="https://www.google.com/maps?q=Villa+Marin+Trinidad+Beni+Bolivia&output=embed"
     loading="lazy">
   </iframe>
 </section>
 
-<section id="redes">
-  <h2>🌐 Síguenos en nuestras redes sociales</h2>
+<!-- REDES -->
+<section class="informacion">
+  <h2>🌐 Nuestras redes sociales</h2>
 
   <div class="redes">
-    <a href="https://www.facebook.com/" target="_blank">
-      Facebook
-    </a>
+    <a href="https://www.facebook.com/" target="_blank">Facebook</a>
 
-    <a href="https://www.instagram.com/" target="_blank">
-      Instagram
-    </a>
+    <a href="https://www.instagram.com/" target="_blank">Instagram</a>
 
-    <a href="https://whatsapp.com/dl/" target="_blank">
-      WhatsApp
-    </a>
-    
-    <a href="https://www.tiktok.com/@detalles.con.amor8511" target="_blank">
-      TikTok
-    </a>
+    <a href="https://www.tiktok.com/@detalles.con.amor8511"
+       target="_blank">TikTok</a>
   </div>
 </section>
 
 <footer>
-  <p>💕 Detalles con Amor 💕</p>
+  <h3>💕 Detalles con Amor 💕</h3>
   <p>Gracias por confiar en nosotros.</p>
   <p>© 2026 Todos los derechos reservados.</p>
 </footer>
 
 <script>
+
+// CARRITO DE COMPRAS
+
 let carrito = [];
 
 function agregar(nombre, precio) {
+
   let producto = carrito.find(p => p.nombre === nombre);
 
   if (producto) {
@@ -271,35 +466,78 @@ function agregar(nombre, precio) {
   }
 
   mostrarCarrito();
+  abrirCarrito();
 }
 
 function mostrarCarrito() {
+
   let lista = document.getElementById("lista-carrito");
   lista.innerHTML = "";
 
   let total = 0;
+  let cantidadTotal = 0;
 
   carrito.forEach((p, i) => {
+
     total += p.precio * p.cantidad;
+    cantidadTotal += p.cantidad;
 
-    let li = document.createElement("li");
-    li.textContent = p.nombre + " x " +
-      p.cantidad + " = Bs. " +
-      (p.precio * p.cantidad);
+    let item = document.createElement("div");
+    item.className = "item-carrito";
 
-    let quitar = document.createElement("button");
-    quitar.textContent = "Quitar";
-    quitar.onclick = function() {
-      carrito.splice(i, 1);
-      mostrarCarrito();
-    };
+    let detalle = document.createElement("div");
+    detalle.className = "detalle";
 
-    li.appendChild(quitar);
-    lista.appendChild(li);
+    detalle.innerHTML = `
+      <strong>${p.nombre}</strong>
+      ${p.precio} Bs. c/u
+    `;
+
+    let controles = document.createElement("div");
+    controles.className = "cantidad";
+
+    let menos = document.createElement("button");
+    menos.textContent = "-";
+    menos.onclick = () => cambiarCantidad(i,-1);
+
+    let numero = document.createElement("span");
+    numero.textContent = p.cantidad;
+
+    let mas = document.createElement("button");
+    mas.textContent = "+";
+    mas.onclick = () => cambiarCantidad(i,1);
+
+    let eliminar = document.createElement("button");
+    eliminar.textContent = "🗑";
+    eliminar.className = "eliminar";
+    eliminar.onclick = () => quitar(i);
+
+    controles.append(menos,numero,mas,eliminar);
+    item.append(detalle,controles);
+    lista.appendChild(item);
   });
 
   document.getElementById("total").textContent =
-    "Total: Bs. " + total;
+    "Total: " + total + " Bs.";
+
+  document.getElementById("contador").textContent =
+    cantidadTotal;
+}
+
+function cambiarCantidad(i, cambio) {
+
+  carrito[i].cantidad += cambio;
+
+  if (carrito[i].cantidad <= 0) {
+    carrito.splice(i,1);
+  }
+
+  mostrarCarrito();
+}
+
+function quitar(i) {
+  carrito.splice(i,1);
+  mostrarCarrito();
 }
 
 function vaciarCarrito() {
@@ -307,24 +545,60 @@ function vaciarCarrito() {
   mostrarCarrito();
 }
 
-function comprar() {
+function abrirCarrito() {
+  document.getElementById("fondoCarrito")
+    .classList.add("activo");
+}
+
+function cerrarCarrito() {
+  document.getElementById("fondoCarrito")
+    .classList.remove("activo");
+}
+
+function cerrarFondo(event) {
+  if (event.target.id === "fondoCarrito") {
+    cerrarCarrito();
+  }
+}
+
+// PEDIDOS POR WHATSAPP
+
+function comprar(event) {
+
+  event.preventDefault();
+
   if (carrito.length === 0) {
     alert("Tu carrito está vacío.");
     return;
   }
 
-  let mensaje = "Hola, quiero realizar este pedido:%0A";
+  // CAMBIA ESTE NÚMERO POR TU WHATSAPP
+  let telefono = "591XXXXXXXXX";
+
+  let mensaje = "¡Hola! 💕 Quiero realizar el siguiente pedido:\n\n";
+
+  let total = 0;
 
   carrito.forEach(p => {
-    mensaje += "- " + p.nombre + " x " +
-      p.cantidad + "%0A";
+
+    mensaje += "🎁 " + p.nombre +
+      " x " + p.cantidad +
+      " = " + (p.precio * p.cantidad) + " Bs.\n";
+
+    total += p.precio * p.cantidad;
   });
 
-  mensaje += "Total: Bs. " +
-    carrito.reduce((s,p) => s + p.precio*p.cantidad,0);
+  mensaje += "\n💰 TOTAL: " + total + " Bs.";
+  mensaje += "\n\n💕 Gracias.";
 
-  alert("¡Tu pedido está preparado! Copia ");
+  let url = "https://wa.me/" + telefono +
+    "?text=" + encodeURIComponent(mensaje);
+
+  window.open(url,"_blank");
 }
+
+mostrarCarrito();
+
 </script>
 
 </body>
