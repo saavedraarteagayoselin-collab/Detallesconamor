@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -15,125 +14,141 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #fff7fa;
-  color: #303d50;
+  background: #fff0f5;
+  color: #704052;
 }
 
-/* ENCABEZADO */
 header {
-  background: #24374b;
+  background: #e75480;
   color: white;
-  padding: 18px;
+  padding: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .logo {
-  font-size: 22px;
+  color: white;
+  font-size: 24px;
   font-weight: bold;
-  color: #ffb4ce;
 }
 
 .carrito-btn {
-  background: #f28b36;
-  color: white;
-  border: none;
+  background: #ffb6c9;
+  color: #8b3154;
   padding: 12px 18px;
+  border: none;
   border-radius: 25px;
   cursor: pointer;
   font-weight: bold;
 }
 
-/* PRESENTACIÓN */
+nav {
+  background: #f28eae;
+  text-align: center;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+  font-weight: bold;
+}
+
 .inicio {
   text-align: center;
-  padding: 45px 15px;
-  background: linear-gradient(135deg,#ffe0eb,#fff5f8);
+  padding: 65px 15px;
+  background: linear-gradient(135deg,#ffc5d8,#fff0f5);
 }
 
 .inicio h1 {
-  color: #c94f80;
-  font-size: 32px;
-  margin-bottom: 12px;
+  color: #d63375;
+  font-size: 35px;
+  margin-bottom: 15px;
 }
 
 .inicio p {
-  font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.8;
 }
 
-/* PRODUCTOS */
 section {
-  padding: 30px 15px;
+  padding: 35px 15px;
 }
 
 h2 {
   text-align: center;
-  color: #c94f80;
+  color: #d63375;
   margin-bottom: 25px;
 }
 
 .productos {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
+  gap: 22px;
   max-width: 1100px;
   margin: auto;
 }
 
 .producto {
   background: white;
-  border-radius: 13px;
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 3px 12px #e9cbd6;
+  box-shadow: 0 4px 15px #e9a9bf;
+  transition: 0.3s;
+}
+
+.producto:hover {
+  transform: translateY(-5px);
 }
 
 .producto img {
   width: 100%;
-  height: 180px;
+  height: 260px;
   object-fit: cover;
 }
 
 .producto-info {
-  padding: 15px;
+  padding: 18px;
+  text-align: center;
 }
 
 .producto h3 {
-  font-size: 17px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  color: #a83261;
 }
 
 .precio {
-  color: #ed741d;
+  color: #e75480;
   font-weight: bold;
-  margin-bottom: 12px;
+  font-size: 20px;
+  margin-bottom: 15px;
 }
 
 .agregar {
-  background: #ed812d;
+  background: #e75480;
   color: white;
+  border: none;
   width: 100%;
   padding: 12px;
-  border: none;
-  border-radius: 7px;
+  border-radius: 10px;
   cursor: pointer;
   font-weight: bold;
 }
 
 .agregar:hover {
-  background: #d65c12;
+  background: #c93668;
 }
 
 /* CARRITO */
+
 .fondo-carrito {
   display: none;
   position: fixed;
   inset: 0;
-  background: #0008;
+  background: #0009;
   z-index: 20;
 }
 
@@ -148,7 +163,7 @@ h2 {
   height: 100%;
   width: 100%;
   max-width: 430px;
-  background: white;
+  background: #fff5f8;
   overflow-y: auto;
   padding: 20px;
 }
@@ -157,18 +172,17 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #24374b;
+  background: #e75480;
   color: white;
   padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 20px;
+  border-radius: 10px;
 }
 
 .cerrar {
   background: none;
   border: none;
   color: white;
-  font-size: 25px;
+  font-size: 28px;
   cursor: pointer;
 }
 
@@ -177,8 +191,8 @@ h2 {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  border-bottom: 1px solid #eee;
-  padding: 15px 0;
+  padding: 16px 0;
+  border-bottom: 1px solid #f2c5d5;
   font-size: 13px;
 }
 
@@ -188,99 +202,108 @@ h2 {
 
 .detalle strong {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
 .cantidad {
   display: flex;
   align-items: center;
-  gap: 7px;
-}
-
-.cantidad button,
-.eliminar {
-  border: none;
-  cursor: pointer;
-  padding: 6px 9px;
-  border-radius: 5px;
+  gap: 6px;
 }
 
 .cantidad button {
-  background: #edf0f4;
-  color: #24374b;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 5px;
+  background: #ffc5d8;
+  cursor: pointer;
+}
+
+.total {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 25px 0;
+  color: #d63375;
 }
 
 .eliminar {
   background: #ffe0e8;
   color: #c52c56;
-}
-
-.total {
-  margin-top: 25px;
-  font-size: 20px;
-  font-weight: bold;
-  text-align: center;
-}
-
-.whatsapp {
-  display: block;
-  background: #20ad60;
-  color: white;
-  text-decoration: none;
-  text-align: center;
-  padding: 14px;
-  border-radius: 8px;
-  margin-top: 20px;
-  font-weight: bold;
-}
-
-.whatsapp:hover {
-  background: #138c49;
+  border: none;
+  padding: 7px;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
 .vaciar {
   display: block;
-  margin: 12px auto;
-  padding: 10px 15px;
+  margin: 10px auto;
+  padding: 11px 18px;
   border: none;
-  background: #f5dce5;
-  color: #9c315a;
   border-radius: 7px;
+  background: #ffc5d8;
+  color: #8b3154;
   cursor: pointer;
 }
 
-/* INFORMACIÓN */
-.informacion {
+.whatsapp {
+  display: block;
   text-align: center;
-  line-height: 1.8;
-  background: #fff0f5;
+  background: #20ad60;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
 }
 
-.informacion iframe {
+.informacion {
+  text-align: center;
+  background: #ffe4ed;
+  line-height: 1.8;
+}
+
+iframe {
   width: 95%;
   max-width: 600px;
   height: 280px;
-  border: 0;
+  border: none;
   border-radius: 12px;
   margin-top: 15px;
 }
 
 .redes a {
   display: inline-block;
-  background: #c94f80;
+  background: #e75480;
   color: white;
-  text-decoration: none;
   padding: 12px 18px;
+  margin: 6px;
+  text-decoration: none;
   border-radius: 20px;
-  margin: 5px;
 }
 
 footer {
-  background: #24374b;
+  background: #d63375;
   color: white;
   text-align: center;
   padding: 25px;
   line-height: 1.8;
+}
+
+@media(max-width:500px) {
+  header {
+    justify-content: center;
+  }
+
+  .inicio h1 {
+    font-size: 27px;
+  }
+
+  nav a {
+    display: inline-block;
+  }
 }
 </style>
 </head>
@@ -295,22 +318,36 @@ footer {
   </button>
 </header>
 
-<div class="inicio">
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#productos">Productos</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#ubicacion">Ubicación</a>
+  <a href="#redes">Redes</a>
+</nav>
+
+<!-- INICIO -->
+
+<div class="inicio" id="inicio">
   <h1>💕 Detalles con Amor 💕</h1>
   <p>Pequeños detalles, grandes emociones.</p>
-  <p>¡Sorprende a quienes más quieres con un regalo especial!</p>
+  <p>Regalos especiales para personas especiales.</p>
+  <p>¡Haz de cada momento un recuerdo inolvidable!</p>
 </div>
 
+<!-- PRODUCTOS -->
+
 <section id="productos">
-<h2>🎁 Nuestros productos</h2>
+
+<h2>🎁 NUESTROS PRODUCTOS</h2>
 
 <div class="productos">
 
   <div class="producto">
-    <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600" alt="Caja de regalo">
+    <img src="caja%20sorpresa.jpg" alt="Caja sorpresa">
     <div class="producto-info">
       <h3>🎀 Caja sorpresa</h3>
-      <p class="precio">12 Bs. 80</p>
+      <p class="precio">Bs. 80</p>
       <button class="agregar" onclick="agregar('Caja sorpresa',80)">
         Agregar al carrito
       </button>
@@ -318,55 +355,33 @@ footer {
   </div>
 
   <div class="producto">
-    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Ramo de flores">
+    <img src="ramo%20de%20flores.jpg" alt="Ramo de rosas">
     <div class="producto-info">
-      <h3>🌹 Ramo de flores</h3>
-      <p class="precio">60 Bs.</p>
-      <button class="agregar" onclick="agregar('Ramo de flores',60)">
+      <h3>🌹 Ramo de rosas</h3>
+      <p class="precio">Bs. 60</p>
+      <button class="agregar" onclick="agregar('Ramo de rosas',60)">
         Agregar al carrito
       </button>
     </div>
   </div>
 
   <div class="producto">
-    <img src="https://images.unsplash.com/photo-1548907040-4d42fcfefb1b?w=600" alt="Chocolates">
+    <img src="caja%20de%20chocolate.jpg" alt="Caja de chocolate">
     <div class="producto-info">
-      <h3>🍫 Caja de chocolates</h3>
-      <p class="precio">50 Bs.</p>
-      <button class="agregar" onclick="agregar('Caja de chocolates',50)">
+      <h3>🍫 Caja de chocolate</h3>
+      <p class="precio">Bs. 50</p>
+      <button class="agregar" onclick="agregar('Caja de chocolate',50)">
         Agregar al carrito
       </button>
     </div>
   </div>
 
   <div class="producto">
-    <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600" alt="Regalo personalizado">
+    <img src="personalizados.jpg" alt="Regalo personalizado">
     <div class="producto-info">
       <h3>💝 Regalo personalizado</h3>
-      <p class="precio">100 Bs.</p>
+      <p class="precio">Bs. 100</p>
       <button class="agregar" onclick="agregar('Regalo personalizado',100)">
-        Agregar al carrito
-      </button>
-    </div>
-  </div>
-
-  <div class="producto">
-    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600" alt="Rosas">
-    <div class="producto-info">
-      <h3>🌷 Ramo de rosas</h3>
-      <p class="precio">90 Bs.</p>
-      <button class="agregar" onclick="agregar('Ramo de rosas',90)">
-        Agregar al carrito
-      </button>
-    </div>
-  </div>
-
-  <div class="producto">
-    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600" alt="Regalo">
-    <div class="producto-info">
-      <h3>🎁 Caja de cumpleaños</h3>
-      <p class="precio">120 Bs.</p>
-      <button class="agregar" onclick="agregar('Caja de cumpleaños',120)">
         Agregar al carrito
       </button>
     </div>
@@ -376,58 +391,65 @@ footer {
 </section>
 
 <!-- CARRITO -->
+
 <div class="fondo-carrito" id="fondoCarrito"
-     onclick="cerrarFondo(event)">
+onclick="cerrarFondo(event)">
 
   <div class="panel-carrito">
 
     <div class="carrito-titulo">
-      <h3>🛒 Tu carrito</h3>
+      <h3>🛒 Mi carrito</h3>
       <button class="cerrar" onclick="cerrarCarrito()">×</button>
     </div>
 
     <div id="lista-carrito"></div>
 
-    <p class="total" id="total">Total: 0 Bs.</p>
+    <p class="total" id="total">Total: Bs. 0</p>
 
     <button class="vaciar" onclick="vaciarCarrito()">
       Vaciar carrito
     </button>
 
     <a href="#" class="whatsapp" onclick="comprar(event)">
-      🟢 Pedir por WhatsApp
+      🟢 REALIZAR PEDIDO
     </a>
 
   </div>
 </div>
 
 <!-- NOSOTROS -->
-<section class="informacion">
-  <h2>💗 ¿Quiénes somos?</h2>
+
+<section class="informacion" id="nosotros">
+  <h2>💗 ¿QUIÉNES SOMOS?</h2>
+
   <p>
-    Somos un emprendimiento dedicado a crear detalles
-    personalizados para toda ocasión.
+    Somos un emprendimiento dedicado a crear
+    regalos y detalles personalizados.
   </p>
+
   <p>
-    Trabajamos con creatividad, dedicación y mucho amor
-    para hacer felices a nuestros clientes.
+    Trabajamos con creatividad, dedicación
+    y mucho amor para nuestros clientes.
   </p>
 </section>
 
-<!-- UBICACIÓN -->
-<section class="informacion">
-  <h2>📍 Nuestra ubicación</h2>
+<!-- UBICACION -->
+
+<section class="informacion" id="ubicacion">
+  <h2>📍 NUESTRA UBICACIÓN</h2>
+
   <p>Trinidad - Villa Marín, calle 2, mano derecha.</p>
 
   <iframe
-    src="https://www.google.com/maps?q=Villa+Marin+Trinidad+Beni+Bolivia&output=embed"
-    loading="lazy">
+  src="https://www.google.com/maps?q=Villa+Marin+Trinidad+Beni+Bolivia&output=embed"
+  loading="lazy">
   </iframe>
 </section>
 
 <!-- REDES -->
-<section class="informacion">
-  <h2>🌐 Nuestras redes sociales</h2>
+
+<section class="informacion" id="redes">
+  <h2>🌐 SÍGUENOS EN NUESTRAS REDES</h2>
 
   <div class="redes">
     <a href="https://www.facebook.com/" target="_blank">Facebook</a>
@@ -435,33 +457,32 @@ footer {
     <a href="https://www.instagram.com/" target="_blank">Instagram</a>
 
     <a href="https://www.tiktok.com/@detalles.con.amor8511"
-       target="_blank">TikTok</a>
+    target="_blank">TikTok</a>
   </div>
 </section>
 
 <footer>
-  <h3>💕 Detalles con Amor 💕</h3>
+  <h3>💕 DETALLES CON AMOR 💕</h3>
+  <p>Pequeños detalles, grandes emociones.</p>
   <p>Gracias por confiar en nosotros.</p>
   <p>© 2026 Todos los derechos reservados.</p>
 </footer>
 
 <script>
 
-// CARRITO DE COMPRAS
-
 let carrito = [];
 
-function agregar(nombre, precio) {
+function agregar(nombre,precio) {
 
   let producto = carrito.find(p => p.nombre === nombre);
 
-  if (producto) {
+  if(producto) {
     producto.cantidad++;
   } else {
     carrito.push({
-      nombre: nombre,
-      precio: precio,
-      cantidad: 1
+      nombre:nombre,
+      precio:precio,
+      cantidad:1
     });
   }
 
@@ -472,12 +493,13 @@ function agregar(nombre, precio) {
 function mostrarCarrito() {
 
   let lista = document.getElementById("lista-carrito");
+
   lista.innerHTML = "";
 
   let total = 0;
   let cantidadTotal = 0;
 
-  carrito.forEach((p, i) => {
+  carrito.forEach((p,i) => {
 
     total += p.precio * p.cantidad;
     cantidadTotal += p.cantidad;
@@ -488,10 +510,13 @@ function mostrarCarrito() {
     let detalle = document.createElement("div");
     detalle.className = "detalle";
 
-    detalle.innerHTML = `
-      <strong>${p.nombre}</strong>
-      ${p.precio} Bs. c/u
-    `;
+    let nombre = document.createElement("strong");
+    nombre.textContent = p.nombre;
+
+    let precio = document.createElement("span");
+    precio.textContent = "Bs. " + p.precio + " c/u";
+
+    detalle.append(nombre,precio);
 
     let controles = document.createElement("div");
     controles.className = "cantidad";
@@ -513,22 +538,29 @@ function mostrarCarrito() {
     eliminar.onclick = () => quitar(i);
 
     controles.append(menos,numero,mas,eliminar);
+
     item.append(detalle,controles);
+
     lista.appendChild(item);
+
   });
 
   document.getElementById("total").textContent =
-    "Total: " + total + " Bs.";
+  "Total: Bs. " + total;
 
   document.getElementById("contador").textContent =
-    cantidadTotal;
+  cantidadTotal;
+
+  if(carrito.length === 0) {
+    lista.innerHTML = "<p>Tu carrito está vacío 💗</p>";
+  }
 }
 
-function cambiarCantidad(i, cambio) {
+function cambiarCantidad(i,cambio) {
 
   carrito[i].cantidad += cambio;
 
-  if (carrito[i].cantidad <= 0) {
+  if(carrito[i].cantidad <= 0) {
     carrito.splice(i,1);
   }
 
@@ -547,52 +579,49 @@ function vaciarCarrito() {
 
 function abrirCarrito() {
   document.getElementById("fondoCarrito")
-    .classList.add("activo");
+  .classList.add("activo");
 }
 
 function cerrarCarrito() {
   document.getElementById("fondoCarrito")
-    .classList.remove("activo");
+  .classList.remove("activo");
 }
 
 function cerrarFondo(event) {
-  if (event.target.id === "fondoCarrito") {
+  if(event.target.id === "fondoCarrito") {
     cerrarCarrito();
   }
 }
-
-// PEDIDOS POR WHATSAPP
 
 function comprar(event) {
 
   event.preventDefault();
 
-  if (carrito.length === 0) {
+  if(carrito.length === 0) {
     alert("Tu carrito está vacío.");
     return;
   }
 
-  // CAMBIA ESTE NÚMERO POR TU WHATSAPP
+  // CAMBIA XXXXXXXXXX POR TU NUMERO DE WHATSAPP
   let telefono = "591XXXXXXXXX";
 
-  let mensaje = "¡Hola! 💕 Quiero realizar el siguiente pedido:\n\n";
+  let mensaje = "Hola, quiero realizar este pedido 💕\n\n";
 
   let total = 0;
 
   carrito.forEach(p => {
 
-    mensaje += "🎁 " + p.nombre +
-      " x " + p.cantidad +
-      " = " + (p.precio * p.cantidad) + " Bs.\n";
+    mensaje += p.nombre + " x " + p.cantidad +
+    " = Bs. " + (p.precio * p.cantidad) + "\n";
 
     total += p.precio * p.cantidad;
+
   });
 
-  mensaje += "\n💰 TOTAL: " + total + " Bs.";
-  mensaje += "\n\n💕 Gracias.";
+  mensaje += "\nTOTAL: Bs. " + total;
 
   let url = "https://wa.me/" + telefono +
-    "?text=" + encodeURIComponent(mensaje);
+  "?text=" + encodeURIComponent(mensaje);
 
   window.open(url,"_blank");
 }
